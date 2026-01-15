@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassForge - 密码生成器</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🔐 PassForge</h1>
+            <p class="subtitle">强大的密码生成器，为您的账户安全保驾护航</p>
+        </header>
+
+        <main class="main-content">
+            <div class="generator-card">
+                <div class="password-display">
+                    <input type="text" id="password-output" readonly placeholder="点击生成密码...">
+                    <button class="copy-btn" id="copy-btn" title="复制密码">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                    <button class="generate-btn" id="generate-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        生成密码
+                    </button>
+                </div>
+
+                <div class="options-section">
+                    <div class="option-group">
+                        <label class="option-label">密码长度</label>
+                        <div class="length-control">
+                            <input type="range" id="length-slider" min="8" max="64" value="16">
+                            <span class="length-display" id="length-display">16</span>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label class="option-label">字符类型</label>
+                        <div class="checkboxes">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="uppercase" checked>
+                                <span class="checkmark"></span>
+                                大写字母 (A-Z)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="lowercase" checked>
+                                <span class="checkmark"></span>
+                                小写字母 (a-z)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="numbers" checked>
+                                <span class="checkmark"></span>
+                                数字 (0-9)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="symbols" checked>
+                                <span class="checkmark"></span>
+                                特殊字符 (!@#$%^&*)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strength-section">
+                    <div class="strength-label">密码强度</div>
+                    <div class="strength-meter">
+                        <div class="strength-bar" id="strength-bar">
+                            <div class="strength-fill" id="strength-fill"></div>
+                        </div>
+                        <div class="strength-text" id="strength-text">强</div>
+                    </div>
+                    <div class="crack-time" id="crack-time">破解时间估算：数年</div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2>核心功能</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>强密码生成</h3>
+                        <p>支持多种字符组合，生成符合安全标准的强密码</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>强度评估</h3>
+                        <p>实时分析密码强度，并估算破解所需时间</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📋</div>
+                        <h3>一键复制</h3>
+                        <p>生成密码后一键复制到剪贴板，方便使用</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🕒</div>
+                        <h3>历史记录</h3>
+                        <p>保存最近生成的密码，方便查找和重复使用</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <div class="history-header">
+                    <h2>生成历史</h2>
+                    <button class="clear-btn" id="clear-history">清空历史</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <div class="empty-history">暂无生成历史</div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 PassForge. 密码仅在您的浏览器中生成，不会上传到服务器。</p>
+                <p>开源项目 | 隐私保护 | 本地生成</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
